@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Hangman Souls: Battle</title>
   <link rel="icon" href="img/icons/logoAhorcado.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -108,6 +108,7 @@
             Options
           </button>
           <button class="btn optbtn" id="nextBtn" type="button" hidden>Next</button>
+          <button class="btn optbtn" id="fsBtn" type="button" hidden>Fullscreen</button>
         </div>
       </div>
       <div style="display: none;">
@@ -327,6 +328,12 @@
   </div>
 
   <div class="itemtip" id="tip" role="tooltip" hidden></div>
+
+  <div class="rotate-prompt" id="rotatePrompt" role="alertdialog" aria-label="Rotate your device">
+    <div class="rotate-phone" aria-hidden="true"></div>
+    <p id="rotateTitle">ROTATE YOUR DEVICE</p>
+    <p class="rotate-sub" id="rotateSub">This game is played best in landscape.</p>
+  </div>
 
   <script src="js/common.js"></script>
   <script src="js/i18n.js"></script>

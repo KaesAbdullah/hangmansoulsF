@@ -264,9 +264,10 @@ window.HS_I18N = {
     seraphielBlocked: "BLOCKED BY SERAPHIEL... LISTEN TO ME...",
     gynnProtectionTitle: "GYNN'S PROTECTION",
     gynnProtectionBody:
-      "YOU HAVE 5 USES!\nGYNN'S PROTECTION WILL HEAL YOU TO MAX HP AND RESTORE YOUR ITEM/SKILL USAGES WHEN YOU TAKE FATAL DAMAGE!\nTRY TO SURVIVE... YOU WILL DEFEAT SERAPHIEL.\nI COUNT ON YOU... BRAVE ONE.",
+      "YOU HAVE 8 USES!\nGYNN'S PROTECTION WILL HEAL YOU TO MAX HP AND RESTORE YOUR ITEM/SKILL USAGES WHEN YOU TAKE FATAL DAMAGE!\nTRY TO SURVIVE... YOU WILL DEFEAT SERAPHIEL.\nI COUNT ON YOU... BRAVE ONE.",
     gynnSoul: "GYNN'S SOUL PROTECTS YOU",
     gynnProtCallout: "GYNN'S PROTECTION",
+    gynnRevelation: "GYNN'S REVELATION!",
     gynnProtName: "Gynn's Protection",
     gynnProtStatus: "Passive",
     gynnProtEffect:
@@ -284,6 +285,10 @@ window.HS_I18N = {
     result: "Battle result",
     keyboardHelp:
       "Type or tap a letter. Items: 1 Flask, 2 Shield. Skills: 3 Eye, 4 Dodge, 5 Freeze.",
+    fullscreen: "Fullscreen",
+    exitFullscreen: "Exit fullscreen",
+    rotateTitle: "ROTATE YOUR DEVICE",
+    rotateSub: "This game is played best in landscape.",
     unbroken: "Unbroken",
     empty: "Empty",
     remaining: "remaining",
@@ -559,9 +564,10 @@ window.HS_I18N = {
     seraphielBlocked: "SERAPHIEL TE LO IMPIDE... ESCÚCHAME...",
     gynnProtectionTitle: "PROTECCIÓN DE GYNN",
     gynnProtectionBody:
-      "¡TIENES 5 USOS!\n¡LA PROTECCIÓN DE GYNN TE CURARÁ AL MÁXIMO DE VIDA Y RESTAURARÁ TUS USOS DE OBJETOS Y HABILIDADES CUANDO SUFRAS DAÑO MORTAL!\nSOBREVIVE... DERROTARÁS A SERAPHIEL.\nCUENTO CONTIGO... VALIENTE.",
+      "¡TIENES 8 USOS!\n¡LA PROTECCIÓN DE GYNN TE CURARÁ AL MÁXIMO DE VIDA Y RESTAURARÁ TUS USOS DE OBJETOS Y HABILIDADES CUANDO SUFRAS DAÑO MORTAL!\nSOBREVIVE... DERROTARÁS A SERAPHIEL.\nCUENTO CONTIGO... VALIENTE.",
     gynnSoul: "EL ALMA DE GYNN TE PROTEGE",
     gynnProtCallout: "PROTECCIÓN DE GYNN",
+    gynnRevelation: "¡REVELACIÓN DE GYNN!",
     gynnProtName: "Protección de Gynn",
     gynnProtStatus: "Pasiva",
     gynnProtEffect:
@@ -580,5 +586,9 @@ window.HS_I18N = {
     result: "Resultado del combate",
     keyboardHelp:
       "Escribe o pulsa una letra. Objetos: 1 frasco, 2 escudo. Habilidades: 3 Ojo, 4 esquiva, 5 congelar.",
+    fullscreen: "Pantalla completa",
+    exitFullscreen: "Salir de pantalla completa",
+    rotateTitle: "GIRA TU DISPOSITIVO",
+    rotateSub: "Este juego se juega mejor en horizontal.",
   },
 };

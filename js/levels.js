@@ -2451,7 +2451,7 @@ HS.LEVELS = [
       endAt: 1700,
       deathMs: 1400,
       wordsEs: {
-        ARBITRO:
+        ARBITRA:
           "Arkania: Decido quién puede cruzar estas puertas. Nadie puede revocar mi resolución; soy la suprema ___.",
         INFRANQUEABLE:
           "Arkania: Mis puertas no cederán y ninguna fuerza podrá atravesarlas. Son ___.",
@@ -2909,10 +2909,10 @@ HS.LEVELS = [
         "Ven, alma maldita.",
         "¡Pongamos fin a esto!",
       ],
-      // The true form cannot be felled with a single word: it takes six.
-      // The first word only triggers the transformation below; the last five
+      // The true form cannot be felled with a single word: it takes twelve.
+      // The first word only triggers the transformation below; the rest
       // are the real fight, guarded by Gynn's Protection.
-      finalWords: 6,
+      finalWords: 12,
       transformSpeech: [
         "Ha!",
         "What's the matter?",
@@ -2956,6 +2956,8 @@ HS.LEVELS = [
       arenaPos: "center bottom",
       ground: 8,
       arenaFx: "",
+      // True form: drained to a pale white, wrapped in a burning red aura.
+      fx: "grayscale(1) brightness(1.6) contrast(1.05) drop-shadow(0 0 9px #ff1e46) drop-shadow(0 0 26px #e8123a99) drop-shadow(0 0 54px #e0231b66)",
       wordsEs: {
         INCOGNOSCIBLE:
           "Seraphiel: Mi verdadera esencia supera por completo la razón humana y jamás podrá ser comprendida.",
@@ -2979,8 +2981,6 @@ HS.LEVELS = [
           "Seraphiel: Todo rastro de luz se apaga ante mi presencia en este manto sombrío y ___.",
         INEFABLE:
           "Seraphiel: Mi verdadera forma desafía toda descripción; su naturaleza es ___.",
-        ABISMO:
-          "Seraphiel: Bajo los cielos se abre una profundidad sin fondo: el ___.",
         PROFANACION:
           "Seraphiel: Convertí lo sagrado en algo impuro; cometí una ___.",
         DESOLACION:
@@ -3005,6 +3005,46 @@ HS.LEVELS = [
           "Seraphiel: El destino eterno de un alma sentenciada al castigo es la ___.",
         CREPUSCULO:
           "Seraphiel: El último resplandor entre el día y la noche anuncia el ___.",
+        APOTEOSIS:
+          "Seraphiel: Ser elevado por encima de todos los mortales y coronado como un dios es una ___.",
+        NIHILISMO:
+          "Seraphiel: Rechazo toda verdad, todo valor, todo propósito. Mi credo es el absoluto ___.",
+        OBLACION:
+          "Seraphiel: La ofrenda depositada sobre el altar para un dios se llama ___.",
+        ABOMINACION:
+          "Seraphiel: Todo cuanto hallo vil y detestable lo llamo una ___.",
+        MALDICION:
+          "Seraphiel: La maldición que escupo sobre quienes me desafían es una ___.",
+        BENDICION:
+          "Seraphiel: Se arrodillaban para recibir mi falsa bendición. Ese don vacío era una ___.",
+        ANTEDILUVIANO:
+          "Seraphiel: Las criaturas tan antiguas que preceden al gran diluvio son ___.",
+        APOCALIPSIS:
+          "Seraphiel: La revelación final y el fin de todas las cosas es el ___.",
+        RESURRECCION:
+          "Seraphiel: Volver a alzarse tras la muerte, como haré yo, se llama ___.",
+        GLORIFICACION:
+          "Seraphiel: Ser ensalzado hacia la gloria eterna es una ___.",
+        INMANENCIA:
+          "Seraphiel: Que lo divino habite dentro del mundo en vez de más allá se llama ___.",
+        TRASCENDENCIA:
+          "Seraphiel: Alzarse por encima de todo límite y del mundo material se llama ___.",
+        OMNISCIENCIA:
+          "Seraphiel: Conocer todas las cosas, el pasado y el futuro, es poseer la ___.",
+        SEPULCRAL:
+          "Seraphiel: Una voz tan fría y hueca como una tumba se llama ___.",
+        PENUMBRA:
+          "Seraphiel: La media sombra en el borde de la oscuridad, ni del todo oscura ni iluminada, es la ___.",
+        LAMENTACION:
+          "Seraphiel: El lamento de los condenados que llena mis salas es una ___ sin fin.",
+        IMPRECACION:
+          "Seraphiel: Cada maldición venenosa que profiero contra mis enemigos es una ___.",
+        PESTILENCIA:
+          "Seraphiel: La plaga que pudre a los vivos por donde camino es una ___.",
+        CONSAGRACION:
+          "Seraphiel: El rito que convierte lo profano en algo sagrado es una ___.",
+        EXTINCION:
+          "Seraphiel: La aniquilación de todo último ser vivo se llama la ___.",
       },
       words: {
         UNKNOWABLE:
@@ -3029,8 +3069,6 @@ HS.LEVELS = [
           "Seraphiel: Every trace of light extinguishes before my presence in this shadowy and ___ shroud.",
         INEFFABLE:
           "Seraphiel: My true form defies all description; its nature is ___.",
-        ABYSS:
-          "Seraphiel: Beneath the heavens yawns a depth without end: the ___.",
         PROFANATION:
           "Seraphiel: I made the sacred impure; I committed an act of ___.",
         DESOLATION: "Seraphiel: In my wake, no hope or life remains, only ___.",
@@ -3054,6 +3092,46 @@ HS.LEVELS = [
           "Seraphiel: The eternal fate of a soul condemned to punishment is ___.",
         TWILIGHT:
           "Seraphiel: The final gleam between day and night heralds the ___.",
+        APOTHEOSIS:
+          "Seraphiel: To be raised above all mortals and crowned as a god is to undergo an ___.",
+        NIHILISM:
+          "Seraphiel: I reject every truth, every value, every purpose. My creed is utter ___.",
+        OBLATION:
+          "Seraphiel: The gift laid upon the altar, offered up to a god, is called an ___.",
+        ABOMINATION:
+          "Seraphiel: All that I find vile and detestable I name an ___.",
+        MALEDICTION:
+          "Seraphiel: The curse I spit upon those who defy me is a ___.",
+        BENEDICTION:
+          "Seraphiel: They knelt to receive my false blessing. That hollow gift was a ___.",
+        ANTEDILUVIAN:
+          "Seraphiel: Creatures so ancient they predate the great flood are called ___.",
+        APOCALYPSE:
+          "Seraphiel: The final unveiling and the end of all things is the ___.",
+        RESURRECTION:
+          "Seraphiel: Rising again from death, as I shall, is called ___.",
+        GLORIFICATION:
+          "Seraphiel: To be exalted into eternal glory is to undergo ___.",
+        IMMANENCE:
+          "Seraphiel: The divine dwelling within the world rather than beyond it is called ___.",
+        TRANSCENDENCE:
+          "Seraphiel: To rise above all limits and the material world is called ___.",
+        OMNISCIENCE:
+          "Seraphiel: To know all things, past and future, is to possess ___.",
+        SEPULCHRAL:
+          "Seraphiel: A voice as cold and hollow as a grave is called ___.",
+        PENUMBRA:
+          "Seraphiel: The half-shadow at the edge of darkness, neither fully dark nor lit, is the ___.",
+        LAMENTATION:
+          "Seraphiel: The wailing of the damned that fills my halls is an endless ___.",
+        IMPRECATION:
+          "Seraphiel: Each venomous curse I utter upon my foes is an ___.",
+        PESTILENCE:
+          "Seraphiel: The plague that rots the living wherever I walk is a ___.",
+        CONSECRATION:
+          "Seraphiel: The rite that turns the profane into something sacred is a ___.",
+        EXTINCTION:
+          "Seraphiel: The annihilation of every last living thing is called ___.",
       },
     }),
   );

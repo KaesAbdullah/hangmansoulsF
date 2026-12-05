@@ -51,7 +51,7 @@
     }
     return isSpanish() ? localized || [] : english || [];
   };
-  // The true Seraphiel (phase 3) cannot be felled by a single word: it takes six.
+  // The true Seraphiel (phase 3) cannot be felled by a single word: it takes twelve.
   const finalFour = () =>
     !!(lvl && lvl.final && lvl.pos === 2 && lvl.finalWords);
   // While Gynn's Protection still has charges, it blesses every item and skill.
@@ -127,6 +127,7 @@
   const HEAL = 40; // flask
   const SHIELD = 30; // damage a shield absorbs before it breaks
   const EYE_CHANCE = 0.38; // magic eye success rate
+  const REVELATION_CHANCE = 0.08; // Gynn's Revelation chance per letter press
   const EYE_HEAL_MIN = 10,
     EYE_HEAL_MAX = 20; // bonus for guessing a letter the Eye marked
   const ROUNDS = 11;
@@ -178,7 +179,10 @@
   };
   const eyeTargets = () =>
     [...new Set(round.word)].filter(
-      (c) => !round.hits.includes(c) && !(round.marked || []).includes(c),
+      (c) =>
+        !round.hits.includes(c) &&
+        !(round.marked || []).includes(c) &&
+        !(round.revealed || []).includes(c),
     );
   const complete = () => [...round.word].every((c) => round.hits.includes(c));
   [P, E].forEach((el) =>
@@ -248,6 +252,10 @@
         "marked",
         !hit && !miss && (round.marked || []).includes(c),
       ); // Magic Eye
+      k.classList.toggle(
+        "revealed",
+        !hit && !miss && (round.revealed || []).includes(c),
+      ); // Gynn's Revelation
     });
     updateItems();
     updateStatusIcons();
@@ -614,6 +622,16 @@
     if (blessing) blessing.textContent = t("gynnBlessingText");
     const gynnBtn = $("gynnSkill");
     if (gynnBtn) gynnBtn.setAttribute("aria-label", t("gynnSkillAria"));
+    const rotateTitle = $("rotateTitle");
+    if (rotateTitle) rotateTitle.textContent = t("rotateTitle");
+    const rotateSub = $("rotateSub");
+    if (rotateSub) rotateSub.textContent = t("rotateSub");
+    const fsBtn = $("fsBtn");
+    if (fsBtn)
+      fsBtn.textContent =
+        document.fullscreenElement != null
+          ? t("exitFullscreen")
+          : t("fullscreen");
   }
   function setupLevel() {
     clearTimers();
@@ -746,6 +764,7 @@
         freezeTurns: 0,
         stunCount: 0,
         marked: [],
+        revealed: [],
         combo: 0,
       };
       if (finalFour()) initFinalFour();
@@ -993,16 +1012,38 @@
     updateItems();
   }
 
+  // Gynn's Revelation: while his Protection holds, a letter press can unveil a
+  // hidden letter in white and deflect Seraphiel's next strikes (a free stun).
+  function gynnRevelation(ch) {
+    const options = eyeTargets().filter((c) => c !== ch);
+    if (!options.length) return;
+    round.revealed = round.revealed || [];
+    round.revealed.push(options[Math.floor(Math.random() * options.length)]);
+    round.stunCount = Math.max(round.stunCount || 0, 2);
+    HS.sfx("perfectblock_sfx", 1.3);
+    callout(t("gynnRevelation"), "revelation");
+    document.body.classList.add("screen-shake");
+    setTimeout(() => document.body.classList.remove("screen-shake"), 400);
+    document.body.classList.add("screen-freeze");
+    setTimeout(() => document.body.classList.remove("screen-freeze"), 500);
+    updateStatusIcons();
+    render();
+    persist();
+  }
+
   /* ---------- guessing ---------- */
   function guess(ch) {
     if (phase === "speech" && /^[A-Z]$/.test(ch)) HS.sfx("seraphielHurt_sfx");
     if (phase !== "ready" || !/^[A-Z]$/.test(ch)) return;
     if (round.hits.includes(ch) || round.misses.includes(ch)) return;
     phase = "busy";
+    // Gynn's Revelation: while his Protection holds, a press may unveil a letter and stun Seraphiel.
+    if (gynnBuff() && Math.random() < REVELATION_CHANCE) gynnRevelation(ch);
     if (round.word.includes(ch)) {
       round.hits.push(ch);
       const blessed = (round.marked || []).includes(ch); // a letter the Magic Eye marked
       round.marked = (round.marked || []).filter((c) => c !== ch);
+      round.revealed = (round.revealed || []).filter((c) => c !== ch);
       // Increment combo on correct guess
       round.combo = (round.combo || 0) + 1;
       // Check for 4-letter combo bonus
@@ -1740,6 +1781,27 @@
     tip.hidden = true;
   });
 
+  // Touch screens have no hover: a tap reveals the tip, a tap anywhere else hides it.
+  document.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "touch") return; // pointer devices keep the hover behaviour above
+    const target = e.target;
+    const wrap = target.closest(".itemwrap");
+    if (wrap && wrap.firstElementChild) return showTip(wrap.firstElementChild);
+    const lockIcon = target.closest(".tut-lock-icon");
+    if (lockIcon) {
+      const lock = LOCK[lockIcon.dataset.lock];
+      if (lock) fillTip([[lock.before, lock]], lockIcon, "locked");
+      return;
+    }
+    const statusIcon = target.closest(".status-icon");
+    if (statusIcon) return showStatusTip(statusIcon);
+    if (target.closest("#gynnSprite"))
+      return fillTip([["", t("gynnHoverTip")]], gynnSprite, "gynn-tip");
+    const blockedKey = target.closest(".key.blocked");
+    if (blockedKey) return showBlockedTip(blockedKey);
+    tip.hidden = true;
+  });
+
   function openOptions() {
     optionsOpen = true;
     HS.sfx("menuSelect");
@@ -1766,6 +1828,25 @@
     tip.hidden = true;
   });
   $("optClose").addEventListener("click", closeOptions);
+
+  // Fullscreen toggle, offered only on touch devices that support it (iPhone Safari cannot).
+  const fsBtn = $("fsBtn");
+  const isTouchDevice =
+    window.matchMedia("(pointer: coarse)").matches ||
+    window.matchMedia("(hover: none)").matches;
+  if (fsBtn && document.fullscreenEnabled && isTouchDevice) {
+    fsBtn.hidden = false;
+    fsBtn.addEventListener("click", () => {
+      HS.sfx("menuSelect");
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen().catch(() => {});
+    });
+    document.addEventListener("fullscreenchange", () => {
+      fsBtn.textContent = document.fullscreenElement
+        ? t("exitFullscreen")
+        : t("fullscreen");
+    });
+  }
   $("bgmVol").value = S.bgmVolume;
   $("bgmVol").addEventListener("input", () =>
     HS.setAudio({ bgmVolume: parseFloat($("bgmVol").value) }),
@@ -2120,9 +2201,9 @@
     advanceSpeech();
   });
 
-  /* ---------- Seraphiel's true form: four words, Gynn's Protection ---------- */
-  // Pick four distinct words from the phase's own pool: the first only forces the
-  // angel to reveal itself, the last three are the real fight.
+  /* ---------- Seraphiel's true form: twelve words, Gynn's Protection ---------- */
+  // Pick twelve distinct words from the phase's own pool: the first only forces the
+  // angel to reveal itself, the remaining eleven are the real fight.
   function initFinalFour() {
     const pool = [...new Set(Object.keys(levelWords(lvl)))];
     for (let i = pool.length - 1; i > 0; i--) {
@@ -2133,13 +2214,13 @@
     round.finalStep = 0;
     round.transformed = false;
     round.gynnActive = false;
-    round.gynnCharges = 5;
+    round.gynnCharges = 8;
     round.word = round.finalSteps[0];
   }
   function resetFinalFourDom() {
     const g = $("gynnSprite");
     g.hidden = true;
-    g.classList.remove("show");
+    g.classList.remove("show", "gynn-hidden");
     const glow = $("soulGlow");
     glow.classList.remove("show");
     glow.textContent = "";
@@ -2183,8 +2264,14 @@
     $("gynnCounter").textContent = "x" + charges;
     btn.classList.toggle("used", charges <= 0);
     btn.setAttribute("aria-label", t("gynnSkillAria"));
+    // Once every use is spent, Gynn's spirit and blessing vanish for good.
+    const spent = charges <= 0;
+    $("gynnSprite").classList.toggle("gynn-hidden", spent);
     const blessing = $("gynnBlessingText");
-    if (blessing) blessing.textContent = t("gynnBlessingText");
+    if (blessing) {
+      blessing.textContent = t("gynnBlessingText");
+      blessing.classList.toggle("gynn-hidden", spent);
+    }
     setTip(btn, {
       name: t("gynnProtName"),
       status: t("gynnProtStatus"),
@@ -2240,6 +2327,7 @@
       round.hits = [];
       round.misses = [];
       round.marked = [];
+      round.revealed = [];
       round.combo = 0;
       round.freezeUp = false;
       round.freezeTurns = 0;
@@ -2306,11 +2394,12 @@
     phase = "busy";
     round.transformed = true;
     round.finalStep = 1;
-    round.gynnCharges = 5;
+    round.gynnCharges = 8;
     round.word = round.finalSteps[round.finalStep];
     round.hits = [];
     round.misses = [];
     round.marked = [];
+    round.revealed = [];
     round.combo = 0;
     round.freezeUp = false;
     round.freezeTurns = 0;
@@ -2358,6 +2447,7 @@
     round.freezeUp = false;
     round.freezeTurns = 0;
     round.marked = [];
+    round.revealed = [];
     round.stunCount = 0;
     S.flask = true;
     S.flaskCount = 1;
@@ -2410,6 +2500,7 @@
     round.hits = [];
     round.misses = [];
     round.marked = [];
+    round.revealed = [];
     round.combo = 0;
     persist();
     idle();
@@ -2443,6 +2534,7 @@
       round.freezeUp = false;
       round.freezeTurns = 0;
       round.marked = [];
+      round.revealed = [];
       round.stunCount = 0;
       S.flask = true;
       S.flaskCount = 1;
