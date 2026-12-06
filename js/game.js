@@ -592,6 +592,13 @@
     $("optBtn").textContent = t("options");
     $("nextBtn").textContent = t("next");
     $("nextBtn").hidden = !S.debugEnabled;
+    const panelToggle = $("panelToggle");
+    if (panelToggle && !panelToggle.hidden) {
+      const showItems = document
+        .querySelector(".panel")
+        .classList.contains("show-items");
+      panelToggle.textContent = showItems ? t("keysBtn") : t("itemsBtn");
+    }
     $("optsT").textContent = t("optionsTitle");
     $("optMainMenu").textContent = t("mainMenu");
     $("optClose").setAttribute("aria-label", t("close"));
@@ -674,22 +681,22 @@
     $("eSlot").style.setProperty("--lift", (lvl.lift || 0) + "%");
     $("eSlot").dataset.anchor = lvl.anchor;
     $("eName").textContent = enemyName(lvl);
-    // top-center tag, three rows: LEVEL N / (icon) ENEMY n or BOSS / DIFFICULTY LEVEL: TIER
+    // top-center tag: compact single line = LVL N - ENEMY/BOSS/FINAL BOSS - DIFFICULTY
     // never reveal how many phases the final boss has: it is simply the final round
     const isP3 = lvl.final && lvl.pos === 2;
     $("levelNum").textContent = isP3
-      ? t("unknownRound")
+      ? t("lvlUnknown")
       : lvl.final
-        ? t("finalRound")
-        : t("level") + " " + (lvl.round + 1);
+        ? t("lvlFinal")
+        : t("lvlPrefix") + " " + (lvl.round + 1);
     const lt = $("levelText");
     lt.textContent = isP3
-      ? "?????"
+      ? t("lvlUnknown")
       : lvl.final
         ? t("finalBoss")
         : lvl.boss
           ? t("boss")
-          : t("enemy") + " " + (lvl.pos + 1);
+          : t("enemy");
     lt.className = lvl.final ? "lv-final" : lvl.boss ? "lv-boss" : "lv-enemy";
     const tier = difficulty(lvl);
     $("diffText").textContent = isSpanish() ? t(tier[1]) : tier[0];
@@ -1829,12 +1836,15 @@
   });
   $("optClose").addEventListener("click", closeOptions);
 
-  // Fullscreen toggle, offered only on touch devices that support it (iPhone Safari cannot).
+  // Fullscreen toggle, offered only on phones that support it (iPhone Safari cannot).
   const fsBtn = $("fsBtn");
-  const isTouchDevice =
-    window.matchMedia("(pointer: coarse)").matches ||
-    window.matchMedia("(hover: none)").matches;
-  if (fsBtn && document.fullscreenEnabled && isTouchDevice) {
+  // The mobile layout (and its extra buttons) only activate on touch screens that
+  // are phone-sized, so the toggle/fullscreen buttons never clutter the desktop.
+  const isPhone =
+    window.matchMedia(
+      "(hover: none) and (pointer: coarse) and (max-width: 1100px)",
+    ).matches;
+  if (fsBtn && document.fullscreenEnabled && isPhone) {
     fsBtn.hidden = false;
     fsBtn.addEventListener("click", () => {
       HS.sfx("menuSelect");
@@ -1845,6 +1855,21 @@
       fsBtn.textContent = document.fullscreenElement
         ? t("exitFullscreen")
         : t("fullscreen");
+    });
+  }
+
+  // Mobile panel toggle: the left column switches between the keyboard and the
+  // items/skills box so everything fits the screen without scrolling.
+  const panelToggle = $("panelToggle");
+  const panelEl = document.querySelector(".panel");
+  if (panelToggle && panelEl && isPhone) {
+    panelToggle.hidden = false;
+    panelEl.classList.remove("show-items"); // default view: keyboard
+    panelToggle.textContent = t("itemsBtn");
+    panelToggle.addEventListener("click", () => {
+      HS.sfx("menuSelect");
+      const showItems = panelEl.classList.toggle("show-items");
+      panelToggle.textContent = showItems ? t("keysBtn") : t("itemsBtn");
     });
   }
   $("bgmVol").value = S.bgmVolume;
